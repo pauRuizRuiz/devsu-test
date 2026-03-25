@@ -1,0 +1,112 @@
+services:
+
+  postgres-clientes:
+    image: postgres:15-alpine
+    container_name: postgres-clientes
+    environment:
+      POSTGRES_DB: clientes_db
+      POSTGRES_USER: devsu
+      POSTGRES_PASSWORD: devsu123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_clientes_data:/var/lib/postgresql/data
+    networks:
+      - devsu-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devsu -d clientes_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-cuentas:
+    image: postgres:15-alpine
+    container_name: postgres-cuentas
+    environment:
+      POSTGRES_DB: cuentas_db
+      POSTGRES_USER: devsu
+      POSTGRES_PASSWORD: devsu123
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_cuentas_data:/var/lib/postgresql/data
+    networks:
+      - devsu-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devsu -d cuentas_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - devsu-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  msclientes:
+    build:
+      context: ./msclientes
+      dockerfile: Dockerfile
+    container_name: msclientes
+    environment:
+      DB_HOST: postgres-clientes
+      DB_PORT: 5432
+      DB_USER: devsu
+      DB_PASS: devsu123
+      RABBIT_HOST: rabbitmq
+      RABBIT_USER: guest
+      RABBIT_PASS: guest
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres-clientes:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - devsu-network
+    restart: on-failure
+
+  mscuentas:
+    build:
+      context: ./mscuentas
+      dockerfile: Dockerfile
+    container_name: mscuentas
+    environment:
+      DB_HOST: postgres-cuentas
+      DB_PORT: 5432
+      DB_USER: devsu
+      DB_PASS: devsu123
+      RABBIT_HOST: rabbitmq
+      RABBIT_USER: guest
+      RABBIT_PASS: guest
+    ports:
+      - "8081:8081"
+    depends_on:
+      postgres-cuentas:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - devsu-network
+    restart: on-failure
+
+networks:
+  devsu-network:
+    driver: bridge
+
+volumes:
+  postgres_clientes_data:
+  postgres_cuentas_data:

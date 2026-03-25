@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "Devsu - API Collection",
+    "description": "Colección de endpoints de prueba técnica Devsu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_clientes", "value": "http://localhost:8080" },
+    { "key": "base_cuentas",  "value": "http://localhost:8081" }
+  ],
+  "item": [
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Crear Cliente",
+          "request": {
+            "method": "POST",
+            "url": "{{base_clientes}}/clientes",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Jose Lema\",\n  \"genero\": \"Masculino\",\n  \"edad\": 30,\n  \"identificacion\": \"1234567890\",\n  \"direccion\": \"Otavalo sn y principal\",\n  \"telefono\": \"098254785\",\n  \"clienteId\": \"JoseLema\",\n  \"contrasena\": \"1234\",\n  \"estado\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Clientes",
+          "request": {
+            "method": "GET",
+            "url": "{{base_clientes}}/clientes"
+          }
+        },
+        {
+          "name": "Buscar Cliente por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_clientes}}/clientes/JoseLema"
+          }
+        },
+        {
+          "name": "Actualizar Cliente (PUT)",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_clientes}}/clientes/JoseLema",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Jose Lema Actualizado\",\n  \"genero\": \"Masculino\",\n  \"edad\": 31,\n  \"identificacion\": \"1234567890\",\n  \"direccion\": \"Nueva direccion\",\n  \"telefono\": \"098254785\",\n  \"clienteId\": \"JoseLema\",\n  \"contrasena\": \"1234\",\n  \"estado\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar Parcial Cliente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_clientes}}/clientes/JoseLema",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar Cliente",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_clientes}}/clientes/JoseLema"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cuentas",
+      "item": [
+        {
+          "name": "Crear Cuenta",
+          "request": {
+            "method": "POST",
+            "url": "{{base_cuentas}}/cuentas",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"tipoCuenta\": \"Ahorros\",\n  \"saldoInicial\": 2000,\n  \"estado\": true,\n  \"clienteId\": \"JoseLema\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Cuentas",
+          "request": {
+            "method": "GET",
+            "url": "{{base_cuentas}}/cuentas"
+          }
+        },
+        {
+          "name": "Buscar Cuenta por Número",
+          "request": {
+            "method": "GET",
+            "url": "{{base_cuentas}}/cuentas/478758"
+          }
+        },
+        {
+          "name": "Actualizar Cuenta (PUT)",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_cuentas}}/cuentas/478758",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"tipoCuenta\": \"Ahorros\",\n  \"saldoInicial\": 2000,\n  \"estado\": true,\n  \"clienteId\": \"JoseLema\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar Parcial Cuenta (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_cuentas}}/cuentas/478758",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar Cuenta",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_cuentas}}/cuentas/478758"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movimientos",
+      "item": [
+        {
+          "name": "Registrar Deposito",
+          "request": {
+            "method": "POST",
+            "url": "{{base_cuentas}}/movimientos",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2022-02-10\",\n  \"tipoMovimiento\": \"Deposito\",\n  \"valor\": 600,\n  \"numeroCuenta\": \"225487\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar Retiro",
+          "request": {
+            "method": "POST",
+            "url": "{{base_cuentas}}/movimientos",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2022-02-10\",\n  \"tipoMovimiento\": \"Retiro\",\n  \"valor\": 575,\n  \"numeroCuenta\": \"478758\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Retiro Saldo Insuficiente (F3)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_cuentas}}/movimientos",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2022-02-08\",\n  \"tipoMovimiento\": \"Retiro\",\n  \"valor\": 100,\n  \"numeroCuenta\": \"495878\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Movimientos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_cuentas}}/movimientos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reportes",
+      "item": [
+        {
+          "name": "Reporte Estado de Cuenta (F4)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_cuentas}}/reportes?fechaInicio=2022-01-01&fechaFin=2022-12-31&clienteId=MarianelaMontalvo",
+              "query": [
+                { "key": "fechaInicio", "value": "2022-01-01" },
+                { "key": "fechaFin",    "value": "2022-12-31" },
+                { "key": "clienteId",   "value": "MarianelaMontalvo" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
